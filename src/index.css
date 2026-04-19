@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm neutral palette with deep emerald accent */
+    --background: 40 30% 98%;
+    --foreground: 160 15% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 15% 12%;
+
+    --primary: 162 55% 22%;
+    --primary-foreground: 40 30% 98%;
+
+    --secondary: 40 25% 94%;
+    --secondary-foreground: 160 15% 12%;
+
+    --muted: 40 20% 95%;
+    --muted-foreground: 160 8% 38%;
+
+    --accent: 38 50% 88%;
+    --accent-foreground: 162 55% 22%;
+
+    --destructive: 0 75% 45%;
+    --destructive-foreground: 40 30% 98%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 162 55% 22%;
+
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --gold: 38 60% 55%;
+    --surface: 40 35% 96%;
+    --surface-elevated: 0 0% 100%;
+    --hairline: 40 12% 86%;
+
+    --gradient-hero: linear-gradient(180deg, hsl(40 35% 96%) 0%, hsl(40 30% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(162 55% 22%) 0%, hsl(170 50% 30%) 100%);
+    --shadow-soft: 0 1px 2px hsl(160 15% 12% / 0.04), 0 8px 24px -8px hsl(160 15% 12% / 0.08);
+    --shadow-card: 0 1px 3px hsl(160 15% 12% / 0.05), 0 12px 40px -16px hsl(160 15% 12% / 0.1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 160 15% 8%;
+    --foreground: 40 30% 96%;
+    --card: 160 15% 10%;
+    --card-foreground: 40 30% 96%;
+    --popover: 160 15% 10%;
+    --popover-foreground: 40 30% 96%;
+    --primary: 162 50% 55%;
+    --primary-foreground: 160 15% 8%;
+    --secondary: 160 10% 16%;
+    --secondary-foreground: 40 30% 96%;
+    --muted: 160 10% 16%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 160 10% 18%;
+    --accent-foreground: 162 50% 70%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 40 30% 96%;
+    --border: 160 10% 18%;
+    --input: 160 10% 18%;
+    --ring: 162 50% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+    color: hsl(var(--primary));
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply mx-auto w-full max-w-3xl px-6;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-primary;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-primary;
+  }
+
+  .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .arabic {
+    font-family: 'Amiri', 'Times New Roman', serif;
+    direction: rtl;
+    line-height: 2;
+  }
+
+  .prose-body p {
+    @apply text-[1.0625rem] leading-[1.75] text-foreground/80;
+  }
+  .prose-body p + p {
+    @apply mt-5;
+  }
+
+  .hairline {
+    @apply border-t border-[hsl(var(--hairline))];
+  }
+
+  .card-soft {
+    @apply rounded-2xl bg-card border border-[hsl(var(--hairline))] p-6 sm:p-8;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .pillar-card {
+    @apply relative rounded-2xl bg-card border border-[hsl(var(--hairline))] p-7 transition-all duration-300;
+  }
+  .pillar-card:hover {
+    @apply -translate-y-1 border-primary/30;
+    box-shadow: var(--shadow-card);
+  }
+
+  .nav-link {
+    @apply relative text-sm text-foreground/70 hover:text-foreground transition-colors duration-200;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .step-number {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary;
+    font-family: 'Fraunces', serif;
+  }
+}
